@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f1">
+  <meta name="description" content="Sketch out a vinyl privacy fence in feet or metres. Build a short, editable request to share with an installer. Independent front-end demo.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yardline · Privacy fence planner demo</title>
+  <link rel="stylesheet" href="planner.css">
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" fill="currentColor">
+        <path d="M1 13 8 9v25l-7-4zm10-6 7-4v36l-7-4zm10-4 7 4v28l-7 4zm10 6 7 4v17l-7 4z"/>
+      </svg>
+      <span>Yardline</span>
+    </div>
+    <button type="button" id="measure" class="quiet" aria-haspopup="dialog" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path d="m2 16 14-14 6 6L8 22zM6 12l2 2M10 8l2 2m2-6 2 2"/></svg>
+      How to measure
+    </button>
+  </header>
+  <main class="layout wrap">
+    <figure>
+      <img src="garden.webp" alt="White vinyl privacy fence beside hydrangeas and ornamental grasses in a sunlit garden. AI concept image." width="1122" height="1402" fetchpriority="high">
+      <figcaption><span class="swatch" aria-hidden="true"></span> White vinyl <span class="sep"></span> Full privacy</figcaption>
+    </figure>
+    <div class="panel">
+      <section id="planner" aria-labelledby="title">
+        <p class="kicker">Project planner</p>
+        <h1 id="title" tabindex="-1">Plan your <em>fence.</em></h1>
+        <p class="intro">Turn a few measurements into a request for an installer.</p>
+        <noscript><p>Enable JavaScript to use this local planner, or note the total length, desired height and gate count for your installer.</p></noscript>
+        <form id="scope" hidden>
+          <div class="row line-top">
+            <label for="length">Total length</label>
+            <div class="lengthEdit">
+              <input id="length" type="number" inputmode="decimal" required value="84" min="1" max="500" step="0.1" aria-describedby="limits">
+              <span class="units" role="group" aria-label="Length unit">
+                <button type="button" data-unit="ft" aria-pressed="true" aria-label="Feet">ft</button>
+                <button type="button" data-unit="m" aria-pressed="false" aria-label="Metres">m</button>
+              </span>
+            </div>
+          </div>
+          <input type="range" id="slider" aria-label="Set total length" value="84" min="1" max="500" step="0.1">
+          <div class="limits" id="limits"><span id="minHint">1 ft</span><span>Include gate openings</span><span id="maxHint">500 ft</span></div>
+          <p role="alert" class="warning" id="warning" hidden></p>
+          <fieldset>
+            <legend>Fence height</legend>
+            <div class="heights">
+              <label><input name="height" type="radio" value="4"><span><i aria-hidden="true"></i><b>4 ft</b></span></label>
+              <label><input name="height" type="radio" value="5"><span><i aria-hidden="true"></i><b>5 ft</b></span></label>
+              <label><input name="height" type="radio" value="6" checked><span><i aria-hidden="true"></i><b>6 ft</b></span></label>
+            </div>
+          </fieldset>
+          <div class="row gates">
+            <label for="gates">Walk gates</label>
+            <div class="counter">
+              <button type="button" id="less" aria-label="Remove a gate"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+              <output id="gates" aria-live="polite">1</output>
+              <button type="button" id="more" aria-label="Add a gate"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
+            </div>
+          </div>
+          <label class="replace"><input type="checkbox" id="remove"><span>Include removal of an existing fence</span></label>
+          <button class="primary" type="submit" id="build">Review my request <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button>
+          <div class="aux"><span>Demo only. Nothing is sent.</span><button id="reset" type="reset" class="link">Reset</button></div>
+        </form>
+      </section>
+      <section id="request" hidden aria-labelledby="ready">
+        <button class="back quiet" type="button" id="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M10 5l-7 7 7 7"/></svg>Edit plan</button>
+        <p class="kicker">Quote request</p>
+        <h2 id="ready" tabindex="-1">Your <em>brief.</em></h2>
+        <p class="intro">Edit the wording, then copy it into an email or an installer’s contact form.</p>
+        <div class="row draft-label"><label for="draft">Message</label><button hidden id="recover" class="link" type="button">Swap with previous draft</button></div>
+        <textarea id="draft" spellcheck="true" rows="11"></textarea>
+        <button class="primary" id="copy" type="button">Copy request <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button>
+        <div class="aux"><span role="status" id="status">Your draft stays in this tab.</span><button class="link" type="button" id="save">Save .txt</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">Independent design demo <span>·</span> AI concept image <span>·</span> <a href="https://github.com/ahmetyxx" rel="noreferrer">ahmetyxx</a></footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <header><h2 id="guide-title">Measure each run</h2><button class="dismiss" aria-label="Close instructions" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></header>
+      <svg class="plan" viewBox="0 0 320 146" role="img" aria-label="A 36 foot side and a 48 foot back, including one gate in the back run, total 84 feet.">
+        <path d="M44 29h194v99H44z" fill="#e5ecdc"/>
+        <path d="M44 128V29h118m37 0h39" fill="none" stroke="#144d39" stroke-width="5"/>
+        <path d="M162 29v37m0 0q37 0 37-37" fill="none" stroke="#758c56" stroke-width="2" stroke-dasharray="4 2"/>
+        <path d="M162 29v37" stroke="#144d39" stroke-width="3"/>
+        <g font-family="system-ui,sans-serif" font-size="12" fill="#144d39" font-weight="600"><text x="112" y="17">48 ft</text><text x="18" y="99" transform="rotate(-90 18 99)">36 ft</text><text x="168" y="84">Gate</text></g>
+      </svg>
+      <p>Add each straight run once, including the width of gates. A 48 ft back and a 36 ft side make <strong>84 ft total</strong>. Count the gates separately so the installer knows how many you need.</p>
+      <p>Choose a preferred height. Your installer can confirm final measurements on site.</p>
+      <button class="primary">Got it</button>
+    </form>
+  </dialog>
+</body>
+</html>
